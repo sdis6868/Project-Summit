@@ -1,0 +1,102 @@
+/* General container */
+.homepage-container {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Hero section styles */
+.hero-section {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  padding: 6rem 2rem;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  z-index: 1;
+}
+
+/* Content box */
+.content-box {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  color: white;
+}
+
+/* Left vs Right alignment */
+.left-align {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.right-align {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+/* Typography */
+.section-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.section-text {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  color: #f8f8f8;
+}
+
+/* Buttons */
+.primary-btn,
+.secondary-btn {
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.primary-btn {
+  background-color: #16a34a; /* green */
+  color: white;
+}
+
+.primary-btn:hover {
+  background-color: #15803d;
+}
+
+.secondary-btn {
+  background-color: #2563eb; /* blue */
+  color: white;
+}
+
+.secondary-btn:hover {
+  background-color: #1e40af;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-section {
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  .content-box {
+    max-width: 100%;
+  }
+}

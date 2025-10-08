@@ -1,0 +1,95 @@
+.homepage-container {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.homepage-hero-section {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  padding: 6rem 2rem;
+  overflow: hidden;
+}
+
+.homepage-hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  z-index: 1;
+}
+
+.homepage-content-box {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  color: white;
+}
+
+.homepage-left-align {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.homepage-right-align {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.homepage-section-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.homepage-section-text {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  color: #f8f8f8;
+}
+
+.homepage-primary-btn,
+.homepage-secondary-btn {
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.homepage-primary-btn {
+  background-color: #16a34a;
+  color: white;
+}
+
+.homepage-primary-btn:hover {
+  background-color: #15803d;
+}
+
+.homepage-secondary-btn {
+  background-color: #2563eb;
+  color: white;
+}
+
+.homepage-secondary-btn:hover {
+  background-color: #1e40af;
+}
+
+@media (max-width: 768px) {
+  .homepage-hero-section {
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  .homepage-content-box {
+    max-width: 100%;
+  }
+}

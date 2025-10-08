@@ -1,0 +1,72 @@
+# ----------------------
+# Query Definitions
+# ----------------------
+type Query {
+
+    getCartItems(userId: ID!): CartAllPayload
+    getItemDetails(userId:ID!,  itemId: ID!): ItemPayload
+}
+
+# ----------------------
+# Mutation Definitions
+# ----------------------
+type Mutation {
+
+    addProduct(userId: ID!, input: CartItemInput!): CartPayload
+    removeProduct(userId: ID!, itemId: ID!): CartPayload
+    updateCartProduct(userId: ID!, itemId: ID!, quantity: Int!): CartPayload
+}
+
+# ----------------------
+# Types
+# ----------------------
+type Cart {
+    cartId: ID
+    userId: ID
+    items: [CartItem]
+    createdAt: String
+    updatedAt: String
+}
+
+type CartItem {
+    itemId: ID
+    productId: ID
+    productName: String
+    productDescription: String
+    imgUrl: String
+    quantity: Int
+    price: Float
+    addedAt: String
+}
+
+# ----------------------
+# Input Types
+# ----------------------
+input CartItemInput {
+    productId: String!
+    productName: String!
+    productDescription: String
+    imgUrl: String
+    quantity: Int!
+    price: Float!
+}
+
+# ----------------------
+# Payloads
+# ----------------------
+type CartPayload {
+    status: Int!
+    message: String!
+    data: CartItem
+}
+
+type CartAllPayload {
+    status: Int!
+    message: String!
+    data: [CartItem]
+}
+type ItemPayload {
+    status: Int!
+    message: String!
+    data: CartItem
+}

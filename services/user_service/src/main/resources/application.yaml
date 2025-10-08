@@ -1,0 +1,18 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: user-service
+  profiles:
+    active: dev
+  main:
+    web-application-type: servlet
+
+s3:
+  endpoint: http://localhost:9001
+  accessKey: minioadmin
+  secretKey: minioadmin123
+  bucket: user
+  region: us-east-1
+

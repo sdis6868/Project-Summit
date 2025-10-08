@@ -1,0 +1,20 @@
+server:
+  port: 8083
+
+spring:
+  elasticsearch:
+    uris: http://localhost:39200
+
+  data:
+    elasticsearch:
+      repositories:
+        enabled: true
+
+logging:
+  level:
+    org.springframework.data.elasticsearch: DEBUG
+    org.elasticsearch.client: DEBUG
+
+
+
+

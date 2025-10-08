@@ -1,0 +1,94 @@
+# ----------------------
+# Query Definitions
+# ----------------------
+type Query {
+
+    searchProducts(
+        query: String!,
+        categoryId: ID,
+        supplierId: ID,
+        page: Int = 1,
+        size: Int = 10
+    ): GetAllProductPayload
+}
+
+# ----------------------
+# Mutation Definitions
+# ----------------------
+type Mutation {
+    createSearchProduct(input: SearchProductInput!): ProductPayload
+    updateSearchProduct(input: SearchProductUpdateInput!): ProductPayload
+    deleteSearchProduct(productId: ID!): ProductPayload
+}
+
+# ----------------------
+# Types
+# ----------------------
+type Product {
+    productId: ID!
+    productName: String!
+    productDescription: String!
+    price: Float!
+    discount: Float
+    stockQuantity: Int!
+    supplierId: ID!
+    imgUrl: String
+    createdAt: String!
+    updatedAt: String!
+    categoryId: ID!
+}
+
+type PageInfo {
+    currentPage: Int!
+    totalPages: Int!
+    pageSize: Int!
+    totalItems: Int!
+    hasNextPage: Boolean!
+    hasPreviousPage: Boolean!
+}
+
+# ----------------------
+# Input Types
+# ----------------------
+input SearchProductInput {
+    productId: ID!
+    productName: String!
+    productDescription: String!
+    price: Float!
+    discount: Float
+    stockQuantity: Int!
+    categoryId: ID!
+    supplierId: ID!
+    imgUrl: String!
+
+}
+
+input SearchProductUpdateInput {
+    productId: ID!
+    productName: String
+    productDescription: String
+    price: Float
+    discount: Float
+    stockQuantity: Int
+    categoryId: ID
+    supplierId: ID
+    imgUrl: String
+    stewardId: ID
+    stewardReason: String
+}
+
+# ----------------------
+# Payload Types
+# ----------------------
+type ProductPayload {
+    status: String!
+    message: String!
+    data: Product
+}
+
+type GetAllProductPayload {
+    status: String!
+    message: String!
+    data: [Product]
+    metaData: PageInfo
+}

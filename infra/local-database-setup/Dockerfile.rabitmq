@@ -1,0 +1,12 @@
+FROM rabbitmq:3.13-management
+
+
+ENV RABBITMQ_DEFAULT_USER=admin \
+    RABBITMQ_DEFAULT_PASS=admin \
+    RABBITMQ_DEFAULT_VHOST=/
+
+# 5672 -> RabbitMQ (AMQP) default port
+# 15672 -> Management UI port
+EXPOSE 5672 15672
+
+CMD ["rabbitmq-server"]

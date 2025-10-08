@@ -1,0 +1,222 @@
+:root {
+    --primary-green: #4CAF50;
+    --light-green: #81C784;
+    --dark-green: #388E3C;
+    --text-light: #ffffff;
+    --text-dark: #1556ac;
+}
+
+.professional-header {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.home-header {
+    height: 70vh;
+}
+
+.subpage-header {
+    height: 35vh;
+}
+
+.header-static-background,
+.header-slider-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.slider-image-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(60%) contrast(100%);
+}
+
+.header-content-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.1) 60%, rgba(0,0,0,0.0));
+}
+
+.header-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    width: 100%;
+    color: var(--text-light);
+}
+
+.logo a {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--text-light);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li {
+    margin-left: 30px;
+    display: flex;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s;
+    padding: 5px 0;
+}
+
+.nav-links a:hover {
+    color: var(--light-green);
+}
+
+.nav-links li .nav-btn {
+    text-decoration: none;
+    font-size: 14px;
+    padding: 6px 15px;
+    border-radius: 4px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+    margin-left: 10px;
+}
+
+.signup-btn {
+    background-color: var(--primary-green);
+    color: var(--text-light) !important;
+    border: 2px solid var(--primary-green);
+}
+
+.signup-btn:hover {
+    background-color: var(--dark-green);
+    border-color: var(--dark-green);
+}
+
+.login-btn {
+    background-color: transparent;
+    color: var(--primary-green) !important;
+    border: 2px solid var(--primary-green);
+}
+
+.login-btn:hover {
+    background-color: var(--primary-green);
+    color: var(--text-light) !important;
+}
+
+.hero-text {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px;
+    text-align: center;
+    color: var(--text-light);
+}
+
+.hero-text h1 {
+    font-size: 52px;
+    margin-bottom: 15px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+}
+
+.hero-text p {
+    font-size: 20px;
+    margin-bottom: 30px;
+    line-height: 1.4;
+    font-weight: 300;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: var(--primary-green);
+    color: var(--text-light);
+    padding: 12px 30px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    transition: background-color 0.3s, transform 0.2s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.cta-button:hover {
+    background-color: var(--dark-green);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+}
+
+.page-title-text {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    text-align: center;
+    color: var(--text-light);
+}
+
+.page-title-text h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+}
+
+.page-title-text p {
+    font-size: 18px;
+    font-weight: 300;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+.ant-avatar {
+    color: var(--text-light);
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.ant-badge-count {
+    background-color: var(--light-green);
+    color: var(--text-light);
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.anticon {
+    color: var(--text-light);
+    font-size: 18px;
+}

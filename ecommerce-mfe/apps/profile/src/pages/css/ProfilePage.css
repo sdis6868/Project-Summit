@@ -1,0 +1,29 @@
+.profilepage-container {
+  max-width: 700px;
+  margin: 50px auto;
+  padding: 20px;
+}
+
+.profile-card {
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.profile-cover {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #f0f2f5 0%, #e8f5e9 100%);
+}
+
+.profile-avatar {
+  border: 4px solid white;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.selected-image {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #555;
+}

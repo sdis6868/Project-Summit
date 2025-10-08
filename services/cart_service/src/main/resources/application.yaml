@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: cart-service
+  profiles:
+    active: dev
+
+  main:
+    web-application-type: servlet
+
+s3:
+  endpoint: http://localhost:9001
+  accessKey: minioadmin
+  secretKey: minioadmin123
+  bucket: product
+  region: us-east-1

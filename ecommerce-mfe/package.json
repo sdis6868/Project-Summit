@@ -1,0 +1,32 @@
+{
+  "name": "ecommerce-mfe",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "start": "concurrently \"npm:start:about\" \"npm:start:auth\" \"npm:start:cart\" \"npm:start:contact\" \"npm:start:home\" \"npm:start:main\" \"npm:start:portal\" \"npm:start:product\" \"npm:start:profile\"",
+    
+    "start:about": "set BROWSER=none && npm --prefix apps/about start",
+    "start:auth": "set BROWSER=none && npm --prefix apps/auth start",
+    "start:cart": "set BROWSER=none && npm --prefix apps/cart start",
+    "start:contact": "set BROWSER=none && npm --prefix apps/contact start",
+    "start:home": "set BROWSER=none && npm --prefix apps/home start",
+    "start:main": "npm --prefix apps/main start",
+    "start:portal": "set BROWSER=none && npm --prefix apps/portal start",
+    "start:product": "set BROWSER=none && npm --prefix apps/product start",
+    "start:profile": "set BROWSER=none && npm --prefix apps/profile start"
+  },
+
+  "overrides": {
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "qrcode.react": {
+      "react": "18.2.0"
+    }
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

@@ -1,0 +1,84 @@
+# ----------------------------
+# Global OS / Editor ignores
+# ----------------------------
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+*.swo
+.idea/
+.vscode/
+*.iml
+
+# ----------------------------
+# Node.js / React / MFEs
+# ----------------------------
+node_modules/
+dist/
+build/
+.cache/
+coverage/
+.env
+.env.local
+.env.*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+pnpm-lock.yaml
+
+# ----------------------------
+# Java / Spring Boot
+# ----------------------------
+target/
+out/
+build/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+*.tmp
+*.bak
+hs_err_pid*
+replay_pid*
+.mvn/
+.gradle/
+**/application-*.yml
+**/application-*.properties
+
+# ----------------------------
+# Docker / Infra
+# ----------------------------
+docker-compose.override.yml
+.env.docker
+.env.dev
+.env.prod
+.env.test
+*.pid
+*.tar
+*.gz
+
+# ----------------------------
+# IDE / Tool specific
+# ----------------------------
+.project
+.classpath
+.settings/
+bin/
+logs/
+tmp/
+__pycache__/
+*.pyc
+
+# ----------------------------
+# OS Trash / Backup
+# ----------------------------
+*.~*
+*.bak
+*.orig
+*.rej
+*~
+*.swp
+*.swo

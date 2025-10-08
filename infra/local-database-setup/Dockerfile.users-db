@@ -1,0 +1,10 @@
+FROM postgres:16
+
+
+ENV POSTGRES_USER=user_service
+ENV POSTGRES_PASSWORD=12345
+ENV POSTGRES_DB=users_db
+
+EXPOSE 5432
+VOLUME ["/var/lib/postgresql/data"]
+CMD ["postgres"]

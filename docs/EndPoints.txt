@@ -1,0 +1,124 @@
+################################ User Service ###############################################
+
+Graphql Endpoints:
+
+Query :
+
+//To Get All Users
+	query {
+	  getAllUsers {
+		code
+		message
+		user { 
+		  email
+		  firstName
+		  lastName
+		  phone
+		  address
+		  role
+		  createdAt
+		  updatedAt
+
+		  ... on Supplier {
+			companyName
+			companyDescription
+		  }
+		}
+	  }
+	}
+
+//To Get User By Email Address
+
+	query {
+	  getUserByEmail(email: "supplier2@gmail.com") { 
+		code
+		message
+		user {
+		  email
+		  firstName
+		  lastName
+		  phone
+		  address
+		  role
+		  createdAt
+		  updatedAt
+
+		  ... on Supplier {
+			companyName
+			companyDescription
+		  }
+		}
+	  }
+	}
+
+
+
+mutation :
+
+//Create User
+
+	mutation {
+	  createUser(input: {
+		email: "supplier3@example.com" 
+		firstName: "Alice"
+		lastName: "Smith"
+		phone: "0779876543"
+		address: "Kandy"
+		role: SUPPLIER
+		companyName: "Alice Supplies Ltd"
+		companyDescription: "Supplier of electronics"
+	  }) {
+		code
+		message
+		user {
+		  email
+		  firstName
+		  lastName
+		  role
+		  createdAt
+		  ... on Supplier {
+			companyName
+			companyDescription
+		  }
+		}
+	  }
+	}
+
+
+// Update User
+
+	mutation {
+	  updateUser(input: {
+		email: "supplier2@example.com" 
+		firstName: "Alice"
+		lastName: "Smith"
+		phone: "0779876543"
+		address: "Kandy Updated"
+		role: SUPPLIER
+		companyName: "Alice Supplies Ltd"
+		companyDescription: "Updated supplier description"
+	  }) {
+		code
+		message
+		user {
+		  email
+		  firstName
+		  lastName
+		  role
+		  updatedAt
+		  ... on Supplier {
+			companyName
+			companyDescription
+		  }
+		}
+	  }
+	}
+
+// Delete User
+
+	mutation {
+	  deleteUser(email: "customer2@example.com") { 
+		code
+		message
+	  }
+	}

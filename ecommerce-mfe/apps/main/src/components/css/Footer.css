@@ -1,0 +1,100 @@
+.footer-pro {
+  background: linear-gradient(180deg, #1e2a38 0%, #16222a 100%); /* gradient */
+  color: #ecf0f1;
+  padding: 2rem 2.5rem;
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* ----- Middle Row (Payments + Social) ----- */
+.footer-middle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+
+/* Payment Icons */
+.footer-payments {
+  display: flex;
+  gap: 1.2rem;
+}
+
+.payment-icon {
+  font-size: 2.2rem;
+  color: #bdc3c7;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.payment-icon:hover {
+  color: #27ae60;
+  transform: scale(1.15);
+}
+
+/* Social Icons */
+.footer-social {
+  display: flex;
+  gap: 1rem;
+}
+
+.footer-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  color: #bdc3c7;
+  font-size: 1.2rem;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.footer-social a:hover {
+  background: #27ae60;
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+/* ----- Bottom Row (Legal) ----- */
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  opacity: 0.85;
+  text-align: center;
+}
+
+.footer-legal {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.footer-legal a {
+  color: #bdc3c7;
+  text-decoration: none;
+  transition: color 0.3s ease, border-bottom 0.3s ease;
+  padding-bottom: 2px;
+}
+
+.footer-legal a:hover {
+  color: #27ae60;
+  border-bottom: 1px solid #27ae60;
+}
+
+/* ----- Responsive Layout ----- */
+@media (min-width: 768px) {
+  .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    text-align: left;
+  }
+}

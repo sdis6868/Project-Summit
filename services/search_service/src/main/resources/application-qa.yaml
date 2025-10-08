@@ -1,0 +1,16 @@
+server:
+  port: 8080
+
+spring:
+  elasticsearch:
+    uris: http://elasticsearch:9200
+
+  data:
+    elasticsearch:
+      repositories:
+        enabled: true
+
+logging:
+  level:
+    org.springframework.data.elasticsearch: DEBUG
+    org.elasticsearch.client: DEBUG

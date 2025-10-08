@@ -1,0 +1,154 @@
+# ----------------------
+# Query Definitions
+# ----------------------
+type Query {
+    # Category
+    getCategoryById(categoryId: ID!): CategoryPayload
+    getCategories(page: Int!, size: Int!): GetAllCategoryPayload
+    getCategoriesBySteward(page: Int!, size: Int!, stewardId: ID!): GetAllCategoryPayload
+
+    # Produc
+    getAllProducts(page: Int!, size: Int!): GetAllProductPayload
+    getProductById(productId: ID!): ProductPayload
+    getProductByCategory(categoryId: ID!, page: Int!, size: Int!): GetAllProductPayload
+    getProductByStatus(status: Status!, page: Int!, size: Int!): GetAllProductPayload
+    getProductBySupplierId(supplierId: ID!, page: Int!, size: Int!): GetAllProductPayload
+    getProductByStewardId(stewardId: ID!, page: Int!, size: Int!): GetAllProductPayload
+
+}
+
+# ----------------------
+# Mutation Definitions
+# ----------------------
+type Mutation {
+    # Category
+    createCategory(input: CategoryInput!): CategoryPayload
+    updateCategory(input: CategoryUpdateInput!): CategoryPayload
+    deleteCategory(categoryId: ID!): CategoryPayload
+
+    # Product
+    createProduct(input: ProductInput): ProductPayload
+    updateProduct(input: ProductUpdateInput!): ProductPayload
+    deleteProduct(productId: ID!): ProductPayload
+    updateProductStatus(productId: ID!, status: Status!, stewardId:ID! , stewardReason:String!):ProductPayload
+}
+
+# ----------------------
+# Types
+# ----------------------
+type Category {
+    categoryId: ID!
+    categoryName: String!
+    categoryDescription: String!
+    imgUrl: String
+    stewardId: ID!
+    createdAt: String!
+    updatedAt: String!
+}
+
+type Product {
+    productId: ID!
+    productName: String!
+    productDescription: String!
+    price: Float!
+    discount: Float!
+    stockQuantity: Int!
+    status: Status!
+    supplierId: ID!
+    stewardId: ID
+    stewardReason: String
+    imgUrl: String
+    createdAt: String!
+    updatedAt: String!
+    category: Category!
+}
+
+type PageInfo {
+    currentPage: Int!
+    totalPages: Int!
+    pageSize: Int!
+    totalItems: Int!
+    hasNextPage: Boolean!
+    hasPreviousPage: Boolean!
+}
+
+enum Status {
+    REJECTED
+    ACCEPTED
+    PENDING
+}
+
+# ----------------------
+# Input Types
+# ----------------------
+input CategoryInput {
+    categoryName: String!
+    categoryDescription: String!
+    imgUrl: String
+    stewardId: ID!
+}
+
+input CategoryUpdateInput {
+    categoryId: ID!
+    categoryName: String
+    categoryDescription: String
+    imgUrl: String
+    stewardId: ID
+}
+
+input ProductInput {
+    productName: String!
+    productDescription: String!
+    price: Float!
+    discount: Float
+    stockQuantity: Int!
+    categoryId: ID!
+    supplierId: ID!
+    imgUrl: String
+    stewardId: ID
+    stewardReason: String
+}
+
+input ProductUpdateInput {
+    productId: ID!
+    productName: String
+    productDescription: String
+    price: Float
+    discount: Float
+    stockQuantity: Int
+    categoryId: ID
+    supplierId: ID
+    imgUrl: String
+    status: Status
+    stewardId: ID
+    stewardReason: String
+}
+
+# ----------------------
+# Payload Types
+# ----------------------
+type CategoryPayload {
+    status: String!
+    message: String!
+    data: Category
+}
+
+type GetAllCategoryPayload {
+    status: String!
+    message: String!
+    data: [Category]
+    metaData: PageInfo
+}
+
+type ProductPayload {
+    status: String!
+    message: String!
+    data: Product
+}
+
+type GetAllProductPayload {
+    status: String!
+    message: String!
+    data: [Product]
+    metaData: PageInfo
+}

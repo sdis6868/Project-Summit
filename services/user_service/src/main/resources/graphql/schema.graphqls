@@ -1,0 +1,89 @@
+scalar JSON
+
+
+# ----------------------
+# Query Definitions
+# ----------------------
+type Query {
+
+    getUsers(role: UserRole!,page: Int!, size: Int!): GetAllUserPayload
+    getUserByUserID(userId: String!): UserPayload
+
+}
+
+# ----------------------
+# Mutation Definitions
+# ----------------------
+type Mutation {
+
+    createUser(input: UserInput!): UserPayload
+    updateUser(input: UserInput!): UserPayload
+    deleteUser(userId: String!): UserPayload
+
+}
+
+# ----------------------
+# Enum for Roles
+# ----------------------
+enum UserRole {
+    CUSTOMER
+    SUPPLIER
+    STEWARD
+    ADMIN
+}
+
+# ----------------------
+# Types
+# ----------------------
+type User {
+    userId:ID!
+    firstName: String!
+    lastName: String!
+    phone: String!
+    email: String
+    role: UserRole!
+    address: String
+    imgUrl:String
+    createdAt: String
+    updatedAt: String
+    attributes: JSON
+}
+
+input UserInput {
+    userId: ID!
+    email: String!
+    firstName: String!
+    lastName: String!
+    phone: String!
+    address: String
+    imgUrl:String
+    role: UserRole!
+    attributes: JSON
+}
+
+# ----------------------
+# Payload Types
+# ----------------------
+type UserPayload {
+    status: String!
+    message: String
+    user: User
+}
+
+
+type GetAllUserPayload {
+    status: String!
+    message: String
+    user: [User]
+    metaData: PageInfo
+}
+
+type PageInfo {
+    currentPage: Int!
+    totalPages: Int!
+    pageSize: Int!
+    totalItems: Int!
+    hasNextPage: Boolean!
+    hasPreviousPage: Boolean!
+}
+

@@ -1,0 +1,33 @@
+{
+  "name": "bff-service",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  },
+  "dependencies": {
+    "@apollo/gateway": "^2.11.2",
+    "@apollo/server": "^5.0.0",
+    "@graphql-tools/delegate": "^11.0.1",
+    "@graphql-tools/stitch": "^8.7.50",
+    "@graphql-tools/url-loader": "^9.0.0",
+    "@graphql-tools/wrap": "^8.5.1",
+    "bcryptjs": "^3.0.2",
+    "cross-fetch": "^4.1.0",
+    "dotenv": "^17.2.2",
+    "graphql": "^16.11.0",
+    "graphql-tag": "^2.12.6",
+    "jsonwebtoken": "^9.0.2",
+    "uuid": "^13.0.0",
+    "winston": "^3.17.0"
+  }
+}
